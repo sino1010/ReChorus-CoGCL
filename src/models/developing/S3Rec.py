@@ -103,10 +103,10 @@ class S3Rec(SequentialModel):
         if self.stage == 1:
             loss_fct = nn.BCELoss(reduction='none')
             mip_dis, mip_mask = out_dict['mip_dis'], out_dict['mip_mask']
-            mip_loss = loss_fct(mip_dis, torch.ones_like(mip_dis, dtype=torch.float32))
+            mip_loss = loss_fct(mip_dis, torch.ones_like(mip_dis, dtype=torch.np.float32))
             mip_loss = torch.sum(mip_loss * mip_mask.flatten())
             sp_dis = out_dict['sp_dis']
-            sp_loss = torch.sum(loss_fct(sp_dis, torch.ones_like(sp_dis, dtype=torch.float32)))
+            sp_loss = torch.sum(loss_fct(sp_dis, torch.ones_like(sp_dis, dtype=torch.np.float32)))
             loss = self.mip_weight * mip_loss + self.sp_weight * sp_loss
         else:
             loss = super().loss(out_dict)

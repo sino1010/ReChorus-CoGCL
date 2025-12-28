@@ -89,7 +89,7 @@ class ContraLoss(nn.Module):
 
         batch_size, device = features.shape[0], features.device
         if mask is None:
-            mask = torch.eye(batch_size, dtype=torch.float32).to(device)
+            mask = torch.eye(batch_size, dtype=torch.np.float32).to(device)
 
         # compute logits
         dot_contrast = torch.matmul(features[:, 0], features[:, 1].transpose(0, 1)) / self.temperature

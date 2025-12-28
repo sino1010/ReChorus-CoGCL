@@ -21,7 +21,7 @@ def get_context_feature(feed_dict, index, corpus, data):
 	for c in corpus.situation_feature_names:
 		feed_dict[c] = data[c][index]
 	for c in corpus.item_feature_names:
-		if type(feed_dict['item_id']) in [int, np.int32, np.int64]: # for a single item
+		if type(feed_dict['item_id']) in [int, int32, int64]: # for a single item
 			feed_dict[c] = corpus.item_features[feed_dict['item_id']][c]
 		else: # for item list
 			feed_dict[c] = np.array([corpus.item_features[iid][c] for iid in feed_dict['item_id']])

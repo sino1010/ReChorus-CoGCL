@@ -175,6 +175,10 @@ class BaseRunner(object):
 		model = dataset.model
 		if model.optimizer is None:
 			model.optimizer = self._build_optimizer(model)
+
+		# Set current epoch for warmup mechanism
+		model.current_epoch = epoch - 1  # epoch is 1-indexed, we want 0-indexed
+
 		dataset.actions_before_epoch()  # must sample before multi thread start
 
 		model.train()

@@ -156,7 +156,7 @@ class ContraLoss(nn.Module):
         """
         batch_size = features.shape[0]
         if labels is None:
-            mask = torch.eye(batch_size, dtype=torch.float32).to(self.device)
+            mask = torch.eye(batch_size, dtype=torch.np.float32).to(self.device)
         else:
             labels = labels.contiguous().view(-1, 1)
             if labels.shape[0] != batch_size:

@@ -27,15 +27,15 @@ class SLAttention(nn.Module):#edit from MIR source code
         self.ii=ii
         self.decay=decay
 
-        self.w_b = nn.Parameter(torch.randn((1,q_dim, v_dim),dtype=torch.float32)*0.01)
+        self.w_b = nn.Parameter(torch.randn((1,q_dim, v_dim),dtype=torch.np.float32)*0.01)
         self.fc_decay1 = nn.Linear(hidden_size,32)
         self.fc_decay2 = nn.Linear(32,1)
-        #self.w_v = nn.Parameter(torch.randn((v_dim, v_seq_len),dtype=torch.float32)*0.01)
-        #self.w_q = nn.Parameter(torch.randn((q_dim, v_seq_len),dtype=torch.float32)*0.01)
+        #self.w_v = nn.Parameter(torch.randn((v_dim, v_seq_len),dtype=torch.np.float32)*0.01)
+        #self.w_q = nn.Parameter(torch.randn((q_dim, v_seq_len),dtype=torch.np.float32)*0.01)
         # parameter that has a dimension with length ‘v_seq_len’ may ruin the permutation invariant property
 
-        self.w_v = nn.Parameter(torch.randn((v_dim, 1),dtype=torch.float32)*0.01)
-        self.w_q = nn.Parameter(torch.randn((q_dim, 1),dtype=torch.float32)*0.01)
+        self.w_v = nn.Parameter(torch.randn((v_dim, 1),dtype=torch.np.float32)*0.01)
+        self.w_q = nn.Parameter(torch.randn((q_dim, 1),dtype=torch.np.float32)*0.01)
     
     def forward(self, V, Q, time, usr_prof, his_max):
         v_dim, q_dim = self.v_dim, self.q_dim
