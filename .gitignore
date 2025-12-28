@@ -1,10 +1,65 @@
-.ipynb_checkpoints/
-*.xlsx
-.idea/
+# Python
 __pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
 .DS_Store
-*.pyc
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Data files (too large)
+*.pkl
+*.csv
+*.json
+*.xlsx
+*.xls
+
+# Logs and results
+log/
+results/
+archive/
+*.log
+*.txt
+
+# Models and checkpoints
+model/
+*.pth
+*.pt
+checkpoints/
+
+# Documentation builds
+docs/_build/
+docs/.doctrees/
+
+# Temporary files
+*.tmp
+*.temp
+temp/
+tmp/
+
+# Experimental files
+search.py
 figure/
 doc/
-model/
-search.py
